@@ -1,10 +1,10 @@
-# Mechanistic Modeling of pH Transients in Affinity Chromatography Incorporating Cation and Anion Exchange Interactions and Multivalent Ion Retention
+# Mechanistic Modeling of pH Transients in Affinity Chromatography Incorporating Cation and Anion Exchange Interactions
 
 ## Overview
 
 This repository contains the Python code and inlet concentration profiles used to simulate pH transients during buffer transitions in Protein A affinity chromatography, as described in:
 
-A.R. Moser, S.H. Altern, S. Bhoyar, R.H. Zha, A.M. Lenhoff, S.M. Cramer, Mechanistic Modeling of pH Transients in Affinity Chromatography Incorporating Cation and Anion Exchange Interactions and Multivalent Ion Retention, manuscript in preparation.
+A.R. Moser, S.H. Altern, S. Bhoyar, R.H. Zha, A.M. Lenhoff, S.M. Cramer, Mechanistic Modeling of pH Transients in Affinity Chromatography Incorporating Cation and Anion Exchange Interactions, Journal of Chromatography A, under review (2026).
 
 The mechanistic model accounts for convective transport, acid–base equilibria, and interactions between mobile-phase ions and strong and weak cation and anion exchange ligand groups. Six scripts are provided for the different buffer systems investigated in the study.
 
@@ -54,7 +54,7 @@ The simulations generate CSV files containing the predicted column outlet pH, io
 
 If you use this code, please cite the accompanying research article:
 
-A.R. Moser, S.H. Altern, S. Bhoyar, R.H. Zha, A.M. Lenhoff, S.M. Cramer, Mechanistic Modeling of pH Transients in Affinity Chromatography Incorporating Cation and Anion Exchange Interactions and Multivalent Ion Retention, manuscript in preparation.
+A.R. Moser, S.H. Altern, S. Bhoyar, R.H. Zha, A.M. Lenhoff, S.M. Cramer, Mechanistic Modeling of pH Transients in Affinity Chromatography Incorporating Cation and Anion Exchange Interactions, Journal of Chromatography A, under review (2026).
 
 The code is permanently archived on Zenodo:
 
