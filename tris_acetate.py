@@ -38,7 +38,7 @@ def inputs(filename):
     ms['col_vol'] = ms['Ac'] * ms['L'] # Column volume (mL)
     ms['Et'] = ms['Ee'] + (1 - ms['Ee']) * ms['Ep']  # Total porosity
     ms['inv_dx'] = ms['N'] / ms['L']
-    ms['solid_phase_ratio'] = 1 / ms['Et']
+    ms['inv_Et'] = 1 / ms['Et']
     ms['sup_vel'] = ms['F'] / ms['Ac'] # Superficial velocity (cm/min)
     ms['int_vel'] = ms['sup_vel'] / ms['Et'] # Interstitial velocity (cm/min)
     ms['K_acid'] = 10 ** -ms['pKa_acid']
@@ -55,7 +55,7 @@ def inputs(filename):
 @njit
 def dsys(
         t, y, time, cNa0, cCl0, cT0, cA0, N, inv_dx, int_vel,
-        solid_phase, sCEX_ligand_density, wCEX_ligand_density,
+        inv_Et, sCEX_ligand_density, wCEX_ligand_density,
         sAEX_ligand_density, wAEX_ligand_density, K_acid, K_base
     ):
 
@@ -125,10 +125,10 @@ def dsys(
 
     #--------------------------------------------------------------------------
     # Inlet boundary condition using inlet concentrations
-    dcNadt[0] = (cNa_in - cNa[0]) * conv - solid_phase * dqNadt[0]
-    dcTdt[0]  = (cT_tot_in - cT_tot[0]) * conv - solid_phase * dqTHdt[0]
-    dcCldt[0] = (cCl_in - cCl[0]) * conv - solid_phase * dqCldt[0]
-    dcAdt[0]  = (cA_tot_in - cA_tot[0]) * conv - solid_phase * dqA1dt[0]
+    dcNadt[0] = (cNa_in - cNa[0]) * conv - inv_Et * dqNadt[0]
+    dcTdt[0]  = (cT_tot_in - cT_tot[0]) * conv - inv_Et * dqTHdt[0]
+    dcCldt[0] = (cCl_in - cCl[0]) * conv - inv_Et * dqCldt[0]
+    dcAdt[0]  = (cA_tot_in - cA_tot[0]) * conv - inv_Et * dqA1dt[0]
 
     # -------------------------------------------------------------------------
     # Set up differential balances for all discretization cells
@@ -167,10 +167,10 @@ def dsys(
         dqA1dt[i] = k_kin * (qA1_eq - qA1_i)
 
         # Transport of ions
-        dcNadt[i] = -solid_phase * dqNadt[i] + (cNa[i-1] - cNa_i) * conv
-        dcTdt[i] = -solid_phase * dqTHdt[i] + (cT_tot[i-1] - cT_tot_i) * conv
-        dcCldt[i] = -solid_phase * dqCldt[i] + (cCl[i-1] - cCl_i) * conv
-        dcAdt[i] = -solid_phase * dqA1dt[i] + (cA_tot[i-1] - cA_tot_i) * conv
+        dcNadt[i] = -inv_Et * dqNadt[i] + (cNa[i-1] - cNa_i) * conv
+        dcTdt[i] = -inv_Et * dqTHdt[i] + (cT_tot[i-1] - cT_tot_i) * conv
+        dcCldt[i] = -inv_Et * dqCldt[i] + (cCl[i-1] - cCl_i) * conv
+        dcAdt[i] = -inv_Et * dqA1dt[i] + (cA_tot[i-1] - cA_tot_i) * conv
 
     # -------------------------------------------------------------------------
     # Transfer back to ydot vector for solving
@@ -196,7 +196,7 @@ def dsys_wrapper(t, y, ms):
                     ms['N'],
                     ms['inv_dx'],
                     ms['int_vel'],
-                    ms['solid_phase_ratio'],
+                    ms['inv_Et'],
                     ms['sCEX_ligand_density'],
                     ms['wCEX_ligand_density'],
                     ms['sAEX_ligand_density'],
