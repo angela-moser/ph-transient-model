@@ -58,7 +58,7 @@ A.R. Moser, S.H. Altern, S. Bhoyar, R.H. Zha, A.M. Lenhoff, S.M. Cramer, Mechani
 
 The code is permanently archived on Zenodo:
 
-https://doi.org/10.5281/zenodo.XXXXXXX
+https://doi.org/10.5281/zenodo.24764159
 
 ## License
 
